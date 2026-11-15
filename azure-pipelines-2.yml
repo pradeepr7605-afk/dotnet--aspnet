@@ -1,7 +1,7 @@
 trigger:
 - Development
 variables:
-- name: BuildParameters.RestoreBuildProjects
+- name: RestoreBuildProjects
   value: '**/*.sln'
 - name: BuildConfiguration
   value: 'release'
@@ -34,4 +34,5 @@ steps:
     ArtifactName: 'drop'
     publishLocation: 'Container'
   displayName: publish Artifact
+
   
