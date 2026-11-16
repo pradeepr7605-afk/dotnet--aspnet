@@ -16,12 +16,14 @@ steps:
     command: 'restore'
     restoreSolution: '$(RestoreBuildProjects)'
     feedsToUse: 'config'
+  displayName: restore
 
 - task: DotNetCoreCLI@2
   inputs:
     command: 'build'
     projects: '$(RestoreBuildProjects)'
     arguments: '--configuration $(BuildConfiguration)'
+  displayName: build
 
 - task: DotNetCoreCLI@2
   inputs:
@@ -29,9 +31,11 @@ steps:
     publishWebProjects: false
     projects: '$(RestoreBuildProjects)'
     arguments: '--configuration $(BuildConfiguration) --output "$(Build.ArtifactStagingDirectory)"'
+  displayName: publish
 
 - task: PublishBuildArtifacts@1
   inputs:
     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
     ArtifactName: 'drop'
     publishLocation: 'Container'
+  displayName: publishartifacts
