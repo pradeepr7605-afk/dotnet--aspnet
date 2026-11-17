@@ -1,0 +1,18 @@
+resources:
+ repositories:
+   - repository: PR-YAML
+     type: git
+     name: PR-YAML
+     ref: main
+
+variables:
+- name: BuildParameters.RestoreBuildProjects
+  value: '**/*.sln'
+- name: BuildConfiguration
+  value: 'release'
+
+stages:
+  - stage:
+    jobs:
+      - template: Buildpipeline/buildpipeline.yml@PR-YML
+
