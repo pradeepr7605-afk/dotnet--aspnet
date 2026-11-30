@@ -1,0 +1,17 @@
+resources:
+ repositories:
+  - repository: PRAdeep
+    type: git
+    name: PRADEEP-TEMPLATECALLING YAML
+    ref: main
+
+variables:
+- name: BuildProjects
+  value: '**/* sln'
+- name: BuildConfiguration
+  value: 'release'
+
+stages:
+  - stage:
+    jobs:
+      - template: buildpipeline/dotnetbuild.yml@PRADEEP-TEMPLATECALLING YAML
